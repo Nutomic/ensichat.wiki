@@ -1,7 +1,18 @@
-1. Download the server zip or tar from [Releases](https://github.com/Nutomic/ensichat/releases) onto your server
-2. extract the archive
-3. run `bin/ensichat-server` (Unix) or `bin/ensichat-server.bat` (Windows)
-4. Enter the IP:Port on your device (Settings -> Servers). The default port is 26344.
-5. Your server will automatically connect to the default server(s), and exchange messages with them.
-6. Make sure to keep your server updated with new releases.
-7. If you want to keep your server running permanently, you can contact me to add it to the default servers.
+## Simple Setup
+
+Download and extract the [release](https://github.com/Nutomic/ensichat/releases). On the command line, execute `./bin/ensichat-server` (Unix) or `./bin/ensichat-server.bat` (Windows). Ensichat will automatically connect to other devices and exchange messages. To connect an Android device to your server, enter the IP:Port in Settings -> Servers (the default port is 26344).
+
+To support the network, please consider running a permanent, public server.
+
+## Installing as a Service
+
+These instructions are for Ubuntu, tested with Ubuntu 15.10.
+
+First, download the same release as above and extract it. Copy the start script in `/bin/ensichat-server` to `/usr/bin/ensichat`. Then, copy all files in the `lib/` folder into `/usr/lib/`. Finally, copy the systemd unit defintion from `etc/linux-systemd/` into `/lib/systemd/system/`.
+```
+useradd ensichat
+mkdir /var/lib/ensichat
+chown ensichat:ensichat /var/lib/ensichat
+```
+
+Ensichat will now start automatically on boot, and you can use `service ensichat start/stop/restart` to manage the service.
