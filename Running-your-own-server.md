@@ -16,3 +16,10 @@ chown ensichat:ensichat /var/lib/ensichat
 ```
 
 Ensichat will now start automatically on boot, and you can use `service ensichat start/stop/restart` to manage the service.
+
+## Default Servers
+
+46.101.249.188:26344 (provided by @nutomic)
+46.101.238.107:26344 (provided by @nutomic)
+
+Please contact me to have your server added to the defaults.
